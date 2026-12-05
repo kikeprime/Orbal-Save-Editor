@@ -136,93 +136,177 @@
             save.addEventListener("click", async () => {
                 switch (game.value) {
                     case "skyfc": {
-                        try {
-                            const picker = await window.showSaveFilePicker({suggestedName: skyfc.file.name});
-                            const writable = await picker.createWritable();
-                            await writable.write(skyfc.save(false));
-                            await writable.close();
-                        } catch (e) {
-                            if (e.name == "AbortError") return;
-                            return e;
-                        }
-                        if (skyfc.sysfile != null) {
+                        if ("showSaveFilePicker" in window) {
                             try {
-                                const picker = await window.showSaveFilePicker({suggestedName: skyfc.sysfile.name});
+                                const picker = await window.showSaveFilePicker({suggestedName: skyfc.file.name});
                                 const writable = await picker.createWritable();
-                                await writable.write(skyfc.syssave());
+                                await writable.write(skyfc.save(false));
                                 await writable.close();
                             } catch (e) {
                                 if (e.name == "AbortError") return;
                                 return e;
+                            }
+                            if (skyfc.sysfile != null) {
+                                try {
+                                    const picker = await window.showSaveFilePicker({suggestedName: skyfc.sysfile.name});
+                                    const writable = await picker.createWritable();
+                                    await writable.write(skyfc.syssave());
+                                    await writable.close();
+                                } catch (e) {
+                                    if (e.name == "AbortError") return;
+                                    return e;
+                                }
+                            }
+                        } else {
+                            let a = document.createElement("a");
+                            document.body.appendChild(a);
+                            let url = URL.createObjectURL(skyfc.save(false));
+                            a.href = url;
+                            a.download = skyfc.file.name;
+                            a.click();
+                            a.remove();
+                            setTimeout(() => URL.revokeObjectURL(url), 2000);
+                            if (skyfc.sysfile != null) {
+                                a = document.createElement("a");
+                                document.body.appendChild(a);
+                                url = URL.createObjectURL(skyfc.syssave());
+                                a.href = url;
+                                a.download = skyfc.sysfile.name;
+                                a.click();
+                                a.remove();
+                                setTimeout(() => URL.revokeObjectURL(url), 2000);
                             }
                         }
                         break;
                     }
                     case "skyfcevo": {
-                        try {
-                            const picker = await window.showSaveFilePicker({suggestedName: skyfc.file.name});
-                            const writable = await picker.createWritable();
-                            await writable.write(skyfc.save(true));
-                            await writable.close();
-                        } catch (e) {
-                            if (e.name == "AbortError") return;
-                            return e;
-                        }
-                        if (skyfc.sysfile != null) {
+                        if ("showSaveFilePicker" in window) {
                             try {
-                                const picker = await window.showSaveFilePicker({suggestedName: skyfc.sysfile.name});
+                                const picker = await window.showSaveFilePicker({suggestedName: skyfc.file.name});
                                 const writable = await picker.createWritable();
-                                await writable.write(skyfc.syssave());
+                                await writable.write(skyfc.save(true));
                                 await writable.close();
                             } catch (e) {
                                 if (e.name == "AbortError") return;
                                 return e;
+                            }
+                            if (skyfc.sysfile != null) {
+                                try {
+                                    const picker = await window.showSaveFilePicker({suggestedName: skyfc.sysfile.name});
+                                    const writable = await picker.createWritable();
+                                    await writable.write(skyfc.syssave());
+                                    await writable.close();
+                                } catch (e) {
+                                    if (e.name == "AbortError") return;
+                                    return e;
+                                }
+                            }
+                        } else {
+                            let a = document.createElement("a");
+                            document.body.appendChild(a);
+                            let url = URL.createObjectURL(skyfc.save(true));
+                            a.href = url;
+                            a.download = skyfc.file.name;
+                            a.click();
+                            a.remove();
+                            setTimeout(() => URL.revokeObjectURL(url), 2000);
+                            if (skyfc.sysfile != null) {
+                                a = document.createElement("a");
+                                document.body.appendChild(a);
+                                url = URL.createObjectURL(skyfc.syssave());
+                                a.href = url;
+                                a.download = skyfc.sysfile.name;
+                                a.click();
+                                a.remove();
+                                setTimeout(() => URL.revokeObjectURL(url), 2000);
                             }
                         }
                         break;
                     }
                     case "skysc": {
-                        try {
-                            const picker = await window.showSaveFilePicker({suggestedName: skysc.file.name});
-                            const writable = await picker.createWritable();
-                            await writable.write(skysc.save(false));
-                            await writable.close();
-                        } catch (e) {
-                            if (e.name == "AbortError") return;
-                            return e;
-                        }
-                        if (skysc.sysfile != null) {
+                        if ("showSaveFilePicker" in window) {
                             try {
-                                const picker = await window.showSaveFilePicker({suggestedName: skysc.sysfile.name});
+                                const picker = await window.showSaveFilePicker({suggestedName: skysc.file.name});
                                 const writable = await picker.createWritable();
-                                await writable.write(skysc.syssave());
+                                await writable.write(skysc.save(false));
                                 await writable.close();
                             } catch (e) {
                                 if (e.name == "AbortError") return;
                                 return e;
                             }
+                            if (skysc.sysfile != null) {
+                                try {
+                                    const picker = await window.showSaveFilePicker({suggestedName: skysc.sysfile.name});
+                                    const writable = await picker.createWritable();
+                                    await writable.write(skysc.syssave());
+                                    await writable.close();
+                                } catch (e) {
+                                    if (e.name == "AbortError") return;
+                                    return e;
+                                }
+                            }
+                        } else {
+                            let a = document.createElement("a");
+                            document.body.appendChild(a);
+                            let url = URL.createObjectURL(skysc.save(false));
+                            a.href = url;
+                            a.download = skysc.file.name;
+                            a.click();
+                            a.remove();
+                            setTimeout(() => URL.revokeObjectURL(url), 2000);
+                            if (skysc.sysfile != null) {
+                                a = document.createElement("a");
+                                document.body.appendChild(a);
+                                url = URL.createObjectURL(skysc.syssave());
+                                a.href = url;
+                                a.download = skysc.sysfile.name;
+                                a.click();
+                                a.remove();
+                                setTimeout(() => URL.revokeObjectURL(url), 2000);
+                            }
                         }
                         break;
                     }
                     case "skyscevo": {
-                        try {
-                            const picker = await window.showSaveFilePicker({suggestedName: skysc.file.name});
-                            const writable = await picker.createWritable();
-                            await writable.write(skysc.save(true));
-                            await writable.close();
-                        } catch (e) {
-                            if (e.name == "AbortError") return;
-                            return e;
-                        }
-                        if (skysc.sysfile != null) {
+                        if ("showSaveFilePicker" in window) {
                             try {
-                                const picker = await window.showSaveFilePicker({suggestedName: skysc.sysfile.name});
+                                const picker = await window.showSaveFilePicker({suggestedName: skysc.file.name});
                                 const writable = await picker.createWritable();
-                                await writable.write(skysc.syssave());
+                                await writable.write(skysc.save(true));
                                 await writable.close();
                             } catch (e) {
                                 if (e.name == "AbortError") return;
                                 return e;
+                            }
+                            if (skysc.sysfile != null) {
+                                try {
+                                    const picker = await window.showSaveFilePicker({suggestedName: skysc.sysfile.name});
+                                    const writable = await picker.createWritable();
+                                    await writable.write(skysc.syssave());
+                                    await writable.close();
+                                } catch (e) {
+                                    if (e.name == "AbortError") return;
+                                    return e;
+                                }
+                            }
+                        } else {
+                            let a = document.createElement("a");
+                            document.body.appendChild(a);
+                            let url = URL.createObjectURL(skysc.save(true));
+                            a.href = url;
+                            a.download = skysc.file.name;
+                            a.click();
+                            a.remove();
+                            setTimeout(() => URL.revokeObjectURL(url), 2000);
+                            if (skysc.sysfile != null) {
+                                a = document.createElement("a");
+                                document.body.appendChild(a);
+                                url = URL.createObjectURL(skysc.syssave());
+                                a.href = url;
+                                a.download = skysc.sysfile.name;
+                                a.click();
+                                a.remove();
+                                setTimeout(() => URL.revokeObjectURL(url), 2000);
                             }
                         }
                         break;
