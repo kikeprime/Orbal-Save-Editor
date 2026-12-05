@@ -40,7 +40,7 @@ export default class SkySC {
         this.anelace = new h.SkySCCharacter("Anelace Elfead", 0xE0+9*0x3C, this.data);
         this.josette = new h.SkySCCharacter("Josette Capua", 0xE0+10*0x3C, this.data);
         this.mueller = new h.SkySCCharacter("Mueller Vander", 0xE0+11*0x3C, this.data);
-        this.unkchar = new h.SkySCCharacter("?", 0xE0+12*0x3C, this.data);
+        this.kanone = new h.SkySCCharacter("Kanone Amalthea", 0xE0+12*0x3C, this.data);
         this.kurt = new h.SkySCCharacter("Kurt Nardin", 0xE0+13*0x3C, this.data);
         this.julia = new h.SkySCCharacter("Julia Schwarz", 0xE0+14*0x3C, this.data);
         this.characters = [
@@ -49,8 +49,8 @@ export default class SkySC {
             this.kloe, this.agate,
             this.tita, this.zin,
             this.kevin, this.anelace,
-            this.josette, this.mueller,
-            this.unkchar,
+            this.josette,
+            this.mueller, this.kanone,
             this.kurt, this.julia,
         ];
         // Like with Sky FC there is 1024 slots of space.

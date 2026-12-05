@@ -22,9 +22,10 @@ function main_dicts(obj) {
         "Anelace": 9,
         "Josette": 10,
         "Mueller": 11,
-        "?": 12,
+        "Kanone": 12,
         "Kurt": 13,
         "Julia": 14,
+        "Dorothy": 38,
         "None": 255,
     };
     obj.element_list = [

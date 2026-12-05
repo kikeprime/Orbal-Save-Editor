@@ -63,8 +63,7 @@ Unlike my Kingdom Hearts Save Editor project here I started to discover every si
         - State (Viewed, Accepted, Reported, Expired)
         - Displayed Bonus BP (Evo doesn't display it but PSP does)
         - Displayed Bonus Mira (modifies the displayed mira value)
-        - Progress Flags (some of these are the Bonus BP flags)
-        - I eventually want to label all progress flags but that's a low priority. I ask for your understanding that this is a huge task.
+        - Progress Flags (some of these are the Bonus BP flags; I labeled all I could for now)
 - Monster Guide:
     - Combat Notebook:
         - Battles Fought

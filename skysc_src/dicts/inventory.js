@@ -956,7 +956,7 @@ export function inventory_dicts(obj) {
             "Empty",
             "Practice Weapon",
         ],
-        "?": [
+        "Kanone Amalthea": [
             "Empty",
             "Practice Weapon",
         ],

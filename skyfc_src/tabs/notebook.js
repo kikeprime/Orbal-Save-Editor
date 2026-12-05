@@ -144,7 +144,7 @@ function create_quests(region) {
         >`;
         let progress = "<div>";
         for (let i = 0; i < 16; i++) {
-            const comment = name in skyfc.quest_progress_dict ? skyfc.quest_progress_dict[name][i] : "";
+            const comment = name in skyfc.quest_progress_dict[region] ? skyfc.quest_progress_dict[region][name][i] : "";
             progress += `
             <label style="display: flex; align-items: center; gap: 10px">
                 Bit ${i}:
