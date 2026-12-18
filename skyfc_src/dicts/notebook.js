@@ -1,5 +1,6 @@
 export function notebook_dicts(obj) {
-    obj.quest_dict = {
+    const sc = obj.constructor.name.startsWith("SkySC");
+    obj[!sc ? "quest_dict" : "quest_fc_dict"] = {
         "Child Rescue": 0x00,
         "Perzel Farm Monsters": 0x01,
         "Mayor Klaus' Request": 0x02,
@@ -86,7 +87,7 @@ export function notebook_dicts(obj) {
         "Unknown 0x53": 0x53,
         "The Embassy Mission": 0x54,
     };
-    obj.notebook_dict = {
+    obj[!sc ? "notebook_dict" : "notebook_fc_dict"] = {
         "Rolent": [
             "Child Rescue",
             "Perzel Farm Monsters",
@@ -185,7 +186,7 @@ export function notebook_dicts(obj) {
             "Unknown 0x53",
         ],
     };
-    obj.quest_progress_dict = {
+    obj[!sc ? "quest_progress_dict" : "quest_progress_fc_dict"] = {
         "Rolent": {
             "Child Rescue": [
                 "It seems that Luke and Pat have run off to Esmelas Tower.",

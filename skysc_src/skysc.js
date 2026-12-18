@@ -56,11 +56,47 @@ export default class SkySC {
         // Like with Sky FC there is 1024 slots of space.
         this.inventory = dt.Array(dt.U32, 230, 0x3B60, this.data);
         
+        this.quests_fc = []; // Yes, the carryover does this.
+        Object.entries(this.quest_fc_dict).forEach(([quest, idx]) => {
+            this.quests_fc.push({
+                "name": quest,
+                "state": new dt.U16(0x4B6E+idx*0x0C+0x00, this.data),
+                "bonus_bp": new dt.S16(0x4B6E+idx*0x0C+0x02, this.data),
+                "bonus_mira": new dt.S16(0x4B6E+idx*0x0C+0x04, this.data),
+                "progress": new dt.U16(0x4B6E+idx*0x0C+0x06, this.data),
+                "unk08": new dt.U16(0x4B6E+idx*0x0C+0x08, this.data),
+                "unk0A": new dt.U16(0x4B6E+idx*0x0C+0x0A, this.data),
+            });
+        });
+        // I need to map the quests to array indices.
+        // The start offset might get pushed backwards.
+        this.quests = [];
+        Object.entries(this.quest_dict).forEach(([quest, idx]) => {
+            this.quests.push({
+                "name": quest,
+                "state": new dt.U16(0x501E+idx*0x0C+0x00, this.data),
+                "bonus_bp": new dt.S16(0x501E+idx*0x0C+0x02, this.data),
+                "bonus_mira": new dt.S16(0x501E+idx*0x0C+0x04, this.data),
+                "progress": new dt.U16(0x501E+idx*0x0C+0x06, this.data),
+                "unk08": new dt.U16(0x501E+idx*0x0C+0x08, this.data),
+                "unk0A": new dt.U16(0x501E+idx*0x0C+0x0A, this.data),
+            });
+        });
+        
         this.party = dt.Array(dt.U32, 8, 0x1ADD4, this.data);
         this.mira = new dt.U32(0x1ADFC, this.data);
         this.bp = new dt.U32(0x1AE00, this.data);
         this.sepith = dt.Array(dt.U32, 7, 0x1AE04, this.data);
         this.playtime = new dt.U32(0x1AE40, this.data);
+        
+        this.ln_read = new dt.U16(0x1BDB1, this.data);
+        this.gj_read = new dt.U16(0x1BDC5, this.data);
+        
+        // Bit 2 reduces the Bonus BP of Lost Child.
+        // Talk to Raymond with enough places checked to have the give up option.
+        // What a nasty condition!
+        // It's not properly documented online so I fell into this trap.
+        this.raymond_flag = new dt.U8(0x1BE67, this.data);
         
         this.recipes = dt.Array(dt.U8, 10, 0x1C1B7, this.data);
         
@@ -91,9 +127,9 @@ export default class SkySC {
             this.sbreaks = new dt.U32(0x29B10, this.data);
             this.preemptive_attacks = new dt.U32(0x29B14, this.data);
             this.enemies_defeated = new dt.U32(0x29B18, this.data);
-            this.sitdown_meals = new dt.U32(0x29B1C, this.data);
-            this.togo_meals = new dt.U32(0x29B20, this.data);
-            this.surprise_attacks = new dt.U32(0x29B24, this.data);
+            this.surprise_attacks = new dt.U32(0x29B1C, this.data);
+            this.sitdown_meals = new dt.U32(0x29B20, this.data);
+            this.togo_meals = new dt.U32(0x29B24, this.data);
             this.message_log = []; // Sky FC has 1024 slots this is the double of that.
             for (let i = 0; i < 2048; i++) {
                 this.message_log.push(new h.SkySCMessageLog(0x29B28+i*0x28, this.data, this.buffer));
@@ -216,8 +252,8 @@ export default class SkySC {
     Evolution: ${this.evo},
     Playtime: ${this.get_playtime()},
     Difficulty: ${["Normal", "Hard", "Nightmare", "Easy"][this.difficulty.value]},
-${String(this.estelle)},
-${String(this.joshua)},
+    ${String(this.estelle).split("\n").join("\n    ")},
+    ${String(this.joshua).split("\n").join("\n    ")},
 )`;
     }
 }

@@ -198,8 +198,8 @@ export default class SkyFC {
     Evolution: ${this.evo},
     Playtime: ${this.get_playtime()},
     Difficulty: ${["Normal", "Hard", "Nightmare", "Easy"][this.difficulty.value]},
-${String(this.estelle)},
-${String(this.joshua)},
+    ${String(this.estelle).split("\n").join("\n    ")},
+    ${String(this.joshua).split("\n").join("\n    ")},
 )`;
     }
 }

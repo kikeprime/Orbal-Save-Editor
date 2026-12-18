@@ -20,7 +20,7 @@ export function create_notebook() {
             <select id="skyfcbntabs">
                 ${
                     Object.keys(skyfc.notebook_dict)
-                        .map(label => `<option value=${label}>${label}</option>`)
+                        .map(label => `<option value="${label}">${label}</option>`)
                         .join("")
                 }
             </select>

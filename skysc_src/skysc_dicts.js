@@ -1,4 +1,5 @@
 import * as d from "./dicts/index.js"
+import * as d_fc from "../skyfc_src/dicts/index.js"
 
 
 export default function dicts(obj) {
@@ -6,6 +7,8 @@ export default function dicts(obj) {
     d.inventory_dicts(obj);
     d.recipe_dicts(obj);
     d.fish_dicts(obj);
+    d.notebook_dicts(obj);
+    d_fc.notebook_dicts(obj);
 }
 
 function main_dicts(obj) {
