@@ -169,6 +169,7 @@ export default class SkySC {
                 <option value="Characters">Characters</option>
                 <option value="Inventory">Inventory</option>
                 <option value="Bracer Notebook">Bracer Notebook</option>
+                <option value="Combat Notebook">Combat Notebook</option>
                 <option value="Monster Guide">Monster Guide</option>
                 <option value="Recipe Book">Recipe Book</option>
                 <option value="Fishing Book">Fishing Book</option>
@@ -199,10 +200,16 @@ export default class SkySC {
                     tabs.create_notebook();
                     break;
                 }
+                case "Combat Notebook": {
+                    tabs.create_combat_notebook();
+                    break;
+                }
+                /*
                 case "Monster Guide": {
                     tabs.create_bestiary();
                     break;
                 }
+                */
                 case "Recipe Book": {
                     tabs.create_recipe_book();
                     break;

@@ -120,6 +120,7 @@ export default class SkyFC {
                 <option value="Characters">Characters</option>
                 <option value="Inventory">Inventory</option>
                 <option value="Bracer Notebook">Bracer Notebook</option>
+                <option value="Combat Notebook">Combat Notebook</option>
                 <option value="Monster Guide">Monster Guide</option>
                 <option value="Recipe Book">Recipe Book</option>
                 ${this.evo ? `<option value="Message Log">Message Log</option>` : ""}
@@ -149,10 +150,16 @@ export default class SkyFC {
                     tabs.create_notebook();
                     break;
                 }
+                case "Combat Notebook": {
+                    tabs.create_combat_notebook();
+                    break;
+                }
+                /*
                 case "Monster Guide": {
                     tabs.create_bestiary();
                     break;
                 }
+                */
                 case "Recipe Book": {
                     tabs.create_recipe_book();
                     break;

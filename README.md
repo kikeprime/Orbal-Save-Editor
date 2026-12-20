@@ -64,19 +64,18 @@ Unlike my Kingdom Hearts Save Editor project here I started to discover every si
         - Displayed Bonus BP (Evo doesn't display it but PSP does)
         - Displayed Bonus Mira (modifies the displayed mira value)
         - Progress Flags (some of these are the Bonus BP flags; I labeled all I could for now)
-- Monster Guide:
-    - Combat Notebook:
-        - Battles Fought
-        - Battles Won
-        - Battles Lost
-        - Battles Retreated From
-        - Evo exclusives:
-            - Enemies Defeated
-            - S-Breaks Triggered
-            - Pre-emptive Attacks
-            - Surprise Attacks
-            - Battles Retreated From (a 2nd field)
-            - Number of Retries
+- Combat Notebook:
+    - Battles Fought
+    - Battles Won
+    - Battles Lost
+    - Battles Retreated From
+    - Evo exclusives:
+        - Enemies Defeated
+        - S-Breaks Triggered
+        - Pre-emptive Attacks
+        - Surprise Attacks
+        - Battles Retreated From (a 2nd field)
+        - Number of Retries
 - Recipe Book:
     - Recipes learned
     - Evo exclusive stats:
@@ -137,20 +136,19 @@ Unlike my Kingdom Hearts Save Editor project here I started to discover every si
         - Displayed Bonus BP (Evo doesn't display it but PSP does)
         - Displayed Bonus Mira (modifies the displayed mira value)
         - Progress Flags (some of these are the Bonus BP flags; I labeled all I could for now)
-- Monster Guide:
-    - Combat Notebook:
-        - Battles Fought
-        - Battles Won
-        - Battles Lost
-        - Battles Retreated From
-        - Number of Retries
-        - Evo exclusives:
-            - Enemies Defeated
-            - S-Breaks Triggered
-            - Pre-emptive Attacks
-            - Surprise Attacks
-            - Battles Retreated From (a 2nd field)
-            - Number of Retries (a 2nd field)
+- Combat Notebook:
+    - Battles Fought
+    - Battles Won
+    - Battles Lost
+    - Battles Retreated From
+    - Number of Retries
+    - Evo exclusives:
+        - Enemies Defeated
+        - S-Breaks Triggered
+        - Pre-emptive Attacks
+        - Surprise Attacks
+        - Battles Retreated From (a 2nd field)
+        - Number of Retries (a 2nd field)
 - Recipe Book:
     - Recipes learned
     - Evo exclusive stats:
@@ -164,6 +162,34 @@ Unlike my Kingdom Hearts Save Editor project here I started to discover every si
     - 2048 entries but ingame only 2000 of them are displayed.
     - Name of the speaker
     - 2 Message IDs
+
+## Zero features
+### Conversion
+Even though I haven't even play through Sky SC Evo as of writing, I researched version differences for both main saves and system saves of Trails from Zero.
+I specifically researched PSP, Evo and PH3 PC with both my own and downloaded saves while I also checked out downloaded PS4 USA Kai and Geofront PC saves.
+
+PSP and Evo are directly compatible with each other for both main saves and the system save. PH3 PC uses the Geofront PC main save format which appends 4 bytes to the beginning of the PSP/Evo format.
+However, Geofront uses its own system save format which I won't ever support.
+PS4 USA Kai uses a larger main save which again is outside of Orbal's scope due to not having a PS4 myself.
+The PS4 USA Kai system save has the vanilla format.
+
+As of writing I mapped some of the non-Geofront system save (it's just 80 bytes and the last 8 is the checksum so 72 possibly meaningful bytes which is insanely small compared to main saves) so for Zero expect at least partial system save support since day 1.
+I already decided that there will be 2 Zero dropdown option for Select Game namely Zero PSP/Evo and Zero PC. The loaded save file is converted to PC by appending four zero bytes if Zero PSP/Evo is chosen while the output format is also decided by which option is selected.
+
+PC output format will be uncompressed because PH3 accepts them and this makes it POSSIBLY Geofront compatible.
+
+GEOFRONT ZERO SUPPORT IS NOT GUARANTEED!
+
+PSP and Evo are assumed to be the same as PH3 PC with Inevitable Zero + More Portraits in Zero mods unless proven otherwise which I'll almost never check myself so PH3 PC with Inevitable Zero is the primary target.
+
+I checked a downloaded Zero Evo save file with Evo exclusive quests and confirmed Inevitable Zero accurately saves the Detective Notebook entries. I couldn't thoroughly check the quests themselves.
+
+### Features
+Offsets are based on the PC format.
+- System Save:
+    - Coming Soon
+- Main Save:
+    - Coming Soon
 
 # Documentation
 For now, `skyfc_src/skyfc.js` and `skysc_src/skysc.js` double as save file documentations for the respective games. It's another long term goal to create user-friendly documentations.
