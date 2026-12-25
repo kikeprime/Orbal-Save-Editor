@@ -29,6 +29,7 @@ function main_dicts(obj) {
         "Kurt": 13,
         "Julia": 14,
         "Dorothy": 38,
+        "Renne": 46,
         "None": 255,
     };
     obj.element_list = [

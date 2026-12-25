@@ -13,7 +13,7 @@ export function notebook_dicts(obj) {
         "Chapter 6": [],
         "Chapter 7": [],
         "Chapter 8": [],
-        "Final Chapter": [],
+        "Finale": [],
         "Unknown SC": [],
     };
     obj[!tc ? "quest_progress_dict" : "quest_progress_sc_dict"] = {
@@ -197,7 +197,7 @@ export function notebook_dicts(obj) {
                 "",
             ],
         },
-        "Final Chapter": {
+        "Finale": {
             "Template": [
                 "",
                 "",

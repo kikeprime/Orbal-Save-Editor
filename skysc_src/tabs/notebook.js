@@ -41,6 +41,7 @@ export function create_notebook() {
     function tab_sel() {
         if (
             skyscbntabs.value == "Prolouge" ||
+            skyscbntabs.value == "Finale" ||
             skyscbntabs.value == "Unknown SC" ||
             skyscbntabs.value.includes("Chapter")
         )

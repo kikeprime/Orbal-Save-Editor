@@ -8,10 +8,10 @@ export class SkyFCCharacter {
         this.idx = (offset - 0xE0) / 0x34;
         // Stats
         this.level = new dt.U16(offset+0x00, data);
-        this.hp = new dt.U16(offset+0x02, data);
-        this.maxhp = new dt.U16(offset+0x04, data);
-        this.ep = new dt.U16(offset+0x06, data);
-        this.maxep = new dt.U16(offset+0x08, data);
+        this.maxhp = new dt.U16(offset+0x02, data);
+        this.hp = new dt.U16(offset+0x05, data);
+        this.maxep = new dt.U16(offset+0x06, data);
+        this.ep = new dt.U16(offset+0x08, data);
         this.cp = new dt.U16(offset+0x0A, data);
         this.exp = new dt.U32(offset+0x0C, data);
         this.str = new dt.U16(offset+0x10, data);
