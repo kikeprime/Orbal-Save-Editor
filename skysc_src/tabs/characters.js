@@ -489,7 +489,7 @@ function create_orbment(id) {
         .map((label) => `\n\t<option value=${skysc.inventory_dict[label]}>${label}</option>`)
         .join("");
     let orbment = "";
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 7; i++) {
         orbment += `
         <div style="display: flex; align-items: center; gap: 10px">
             <select class="skysc-orbment" name=${i}>
