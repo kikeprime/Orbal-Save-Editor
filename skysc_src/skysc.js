@@ -54,7 +54,7 @@ export default class SkySC {
             this.kurt, this.julia,
         ];
         // Like with Sky FC there is 1024 slots of space.
-        this.inventory = dt.Array(dt.U32, 230, 0x3B60, this.data);
+        this.inventory = dt.Array(dt.U32, 1024, 0x3B60, this.data);
         
         this.quests_fc = []; // Yes, the carryover does this.
         Object.entries(this.quest_fc_dict).forEach(([quest, idx]) => {

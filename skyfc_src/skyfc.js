@@ -43,7 +43,7 @@ export default class SkyFC {
             this.tita, this.zin,
         ];
         // RA Code Notes documents 230 slots though for me until the next non-zero data it has 1024 slots of space.
-        this.inventory = dt.Array(dt.U32, 230, 0x0F10, this.data);
+        this.inventory = dt.Array(dt.U32, 1024, 0x0F10, this.data);
         this.quests = [];
         Object.entries(this.quest_dict).forEach(([quest, idx]) => {
             this.quests.push({
