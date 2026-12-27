@@ -163,6 +163,62 @@ Unlike my Kingdom Hearts Save Editor project here I started to discover every si
     - Name of the speaker
     - 2 Message IDs
 
+## Sky the 3rd PSP & Evo features
+- Support for both vanilla PSP and Evolution save files.
+- Evolution to PSP Downgrade: Assume the same as for Sky FC & SC Evo. Yes, I tested and it works with this game too.
+- Please understand that mostly only the offsets are known while the ID to name mappings aren't so even though the GUI exists, it can be useless due to this.
+- For the code I reused lots of Sky SC code so there can be commented out not Sky the 3rd accurate stuff. So the Sky the 3rd PSP/Evo support is very experimental.
+- General:
+    - Playtime: Hours, minutes, seconds
+    - Difficulty
+    - Party: 16 slots
+    - Mira
+- Characters:
+    - Stats:
+        - Level & EXP
+        - HP & Max HP
+        - EP & Max EP
+        - CP & possible Max CP
+        - STR & DEF
+        - ATS & ADF
+        - SPD & MOV
+        - DEX & AGL
+        - RNG
+    - Equipment: Aside from Practice Weapon practically nothing is mapped. Currently uses the Sky SC dicts. The GUI code would be the exact same.
+        - Weapon
+        - Armor
+        - Boots
+        - Accessories
+    - Orbment:
+        - Equipped Quartzes
+        - Slot Level
+        - Arts (currently uses the Sky SC dicts but unlike items these are much more compatible)
+    - Crafts: Again Sky SC dicts.
+        - Crafts: Craft, Unlock State, Price
+        - S-Crafts
+- Inventory:
+    - Inventory Slots: Again Sky SC dicts.
+    - Sepith
+- Combat Notebook:
+    - Battles Fought
+    - Battles Won
+    - Battles Lost
+    - Battles Retreated From
+    - Number of Retries
+    - Evo exclusives:
+        - Enemies Defeated
+        - S-Breaks Triggered
+        - Pre-emptive Attacks
+        - Surprise Attacks
+- Recipe Book:
+    - Evo exclusive stats:
+        - Sit-Down Meals Made
+        - To-Go Meals Made
+- Evolution Message Log:
+    - 2048 entries but ingame only 2000 of them are displayed.
+    - Name of the speaker
+    - 2 Message IDs
+
 ## Zero features
 ### Conversion
 Even though I haven't even play through Sky SC Evo as of writing, I researched version differences for both main saves and system saves of Trails from Zero.
@@ -180,7 +236,7 @@ PC output format will be uncompressed because PH3 accepts them and this makes it
 
 GEOFRONT ZERO SUPPORT IS NOT GUARANTEED!
 
-PSP and Evo are assumed to be the same as PH3 PC with Inevitable Zero + More Portraits in Zero mods unless proven otherwise which I'll almost never check myself so PH3 PC with Inevitable Zero is the primary target.
+PSP and Evo are assumed to be the same as PH3 PC with Inevitable Zero + More Portraits in Zero mods unless proven otherwise which I'll almost never check this kind of thing myself so PH3 PC with Inevitable Zero is the primary target.
 
 I checked a downloaded Zero Evo save file with Evo exclusive quests and confirmed Inevitable Zero accurately saves the Detective Notebook entries. I couldn't thoroughly check the quests themselves.
 
@@ -192,11 +248,12 @@ Offsets are based on the PC format.
     - Coming Soon
 
 # Documentation
-For now, `skyfc_src/skyfc.js` and `skysc_src/skysc.js` double as save file documentations for the respective games. It's another long term goal to create user-friendly documentations.
+For now, `skyfc_src/skyfc.js`, `skysc_src/skysc.js` and `skytc_src/skytc.js` double as save file documentations for the respective games. It's another long term goal to create user-friendly documentations.
 
 # Known issues
 - It's heavily work in progress so expect issues.
 - There are placeholder tabs that won't show anything. This isn't a bug, they just aren't implemented yet.
+- I should have already said this but the item IDs aren't fully mapped for any of the 3 games so there most likely be valueless dropdowns. If you don't want to lose your stuff don't edit those. This affects anything that the inventory can hold and arts. The arts lists get fixed by changing the character's quartzes ingame so don't worry about changing them. Anything else affected can get lost forever.
 
 # Special thanks
 - unknowndatax: Ys VIII Save Editor for the Yamaneko Engine checksum algorithm

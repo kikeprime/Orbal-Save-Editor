@@ -34,18 +34,21 @@
                     <optgroup label="Trails in the Sky FC">
                         <option value="skyfc">Sky FC PSP</option>
                         <option value="skyfcevo">Sky FC Evolution</option>
-                        <option value="skyfcpc">Sky FC XSEED PC</option>
                     </optgroup>
                     <optgroup label="Trails in the Sky SC">
                         <option value="skysc">Sky SC PSP</option>
                         <option value="skyscevo">Sky SC Evolution</option>
-                        <option value="skyscpc">Sky SC XSEED PC</option>
                     </optgroup>
                     <optgroup label="Trails in the Sky the 3rd">
-                        <option value="skytc">Sky 3rd PSP</option>
-                        <option value="skytcevo">Sky 3rd Evolution</option>
-                        <option value="skytcpc">Sky 3rd XSEED PC</option>
+                        <option value="skytc">Sky the 3rd PSP</option>
+                        <option value="skytcevo">Sky the 3rd Evolution</option>
                     </optgroup>
+                    <!--
+                    <optgroup label="Trails from Zero">
+                        <option value="zero">Zero PSP & Evo</option>
+                        <option value="zeropc">Zero PC</option>
+                    </optgroup>
+                    -->
                 </select>
             </div>
             <div style="display: flex">
@@ -71,6 +74,7 @@
         <script type="module">
             import SkyFC from "./skyfc_src/skyfc.js";
             import SkySC from "./skysc_src/skysc.js";
+            import SkyTC from "./skytc_src/skytc.js";
             const app = document.getElementById("app");
             const game = document.getElementById("game");
             const mainsavefile = document.getElementById("mainsavefile");
@@ -80,6 +84,8 @@
                 window.skyfcpc = null;
                 window.skysc = null;
                 window.skyscpc = null;
+                window.skytc = null;
+                window.skytcpc = null;
                 switch (game.value) {
                     case "skyfc": {
                         window.skyfc = new SkyFC(file, false);
@@ -109,6 +115,20 @@
                         skysc.menu();
                         break;
                     }
+                    case "skytc": {
+                        window.skytc = new SkyTC(file, false);
+                        await window.skytc.loaded;
+                        console.log(String(skytc));
+                        skytc.menu();
+                        break;
+                    }
+                    case "skytcevo": {
+                        window.skytc = new SkyTC(file, true);
+                        await window.skytc.loaded;
+                        console.log(String(skytc));
+                        skytc.menu();
+                        break;
+                    }
                     default:
                         break;
                 }
@@ -126,6 +146,12 @@
                     case "skyscevo": {
                         await skysc.load_sys(file);
                         skysc.menu();
+                        break;
+                    }
+                    case "skytc":
+                    case "skytcevo": {
+                        await skytc.load_sys(file);
+                        skytc.menu();
                         break;
                     }
                     default:
@@ -311,6 +337,94 @@
                         }
                         break;
                     }
+                    case "skytc": {
+                        if ("showSaveFilePicker" in window) {
+                            try {
+                                const picker = await window.showSaveFilePicker({suggestedName: skytc.file.name});
+                                const writable = await picker.createWritable();
+                                await writable.write(skytc.save(false));
+                                await writable.close();
+                            } catch (e) {
+                                if (e.name == "AbortError") return;
+                                return e;
+                            }
+                            if (skytc.sysfile != null) {
+                                try {
+                                    const picker = await window.showSaveFilePicker({suggestedName: skytc.sysfile.name});
+                                    const writable = await picker.createWritable();
+                                    await writable.write(skytc.syssave());
+                                    await writable.close();
+                                } catch (e) {
+                                    if (e.name == "AbortError") return;
+                                    return e;
+                                }
+                            }
+                        } else {
+                            let a = document.createElement("a");
+                            document.body.appendChild(a);
+                            let url = URL.createObjectURL(skytc.save(false));
+                            a.href = url;
+                            a.download = skytc.file.name;
+                            a.click();
+                            a.remove();
+                            setTimeout(() => URL.revokeObjectURL(url), 2000);
+                            if (skysc.sysfile != null) {
+                                a = document.createElement("a");
+                                document.body.appendChild(a);
+                                url = URL.createObjectURL(skytc.syssave());
+                                a.href = url;
+                                a.download = skytc.sysfile.name;
+                                a.click();
+                                a.remove();
+                                setTimeout(() => URL.revokeObjectURL(url), 2000);
+                            }
+                        }
+                        break;
+                    }
+                    case "skytcevo": {
+                        if ("showSaveFilePicker" in window) {
+                            try {
+                                const picker = await window.showSaveFilePicker({suggestedName: skytc.file.name});
+                                const writable = await picker.createWritable();
+                                await writable.write(skytc.save(true));
+                                await writable.close();
+                            } catch (e) {
+                                if (e.name == "AbortError") return;
+                                return e;
+                            }
+                            if (skytc.sysfile != null) {
+                                try {
+                                    const picker = await window.showSaveFilePicker({suggestedName: skytc.sysfile.name});
+                                    const writable = await picker.createWritable();
+                                    await writable.write(skytc.syssave());
+                                    await writable.close();
+                                } catch (e) {
+                                    if (e.name == "AbortError") return;
+                                    return e;
+                                }
+                            }
+                        } else {
+                            let a = document.createElement("a");
+                            document.body.appendChild(a);
+                            let url = URL.createObjectURL(skytc.save(true));
+                            a.href = url;
+                            a.download = skytc.file.name;
+                            a.click();
+                            a.remove();
+                            setTimeout(() => URL.revokeObjectURL(url), 2000);
+                            if (skytc.sysfile != null) {
+                                a = document.createElement("a");
+                                document.body.appendChild(a);
+                                url = URL.createObjectURL(skytc.syssave());
+                                a.href = url;
+                                a.download = skytc.sysfile.name;
+                                a.click();
+                                a.remove();
+                                setTimeout(() => URL.revokeObjectURL(url), 2000);
+                            }
+                        }
+                        break;
+                    }
                 }
             });
         </script>
@@ -324,7 +438,7 @@
             eruda.position({x: 395, y: 80});
         </script>
         <!--
-        NISA PC Zero saves are zstd compressed but the game can load uncompressed saves so I won't compress saved saves. Even though any Crossbell support is far in the future, I put this here.
+        PH3 PC Zero saves are zstd compressed but the game can load uncompressed saves so I won't compress saved saves. Even though any Crossbell support is far in the future, I put this here.
         -->
         <script src="https://cdn.jsdelivr.net/npm/fzstd/umd/index.js@0.1.1"></script>
         <!--

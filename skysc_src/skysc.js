@@ -69,7 +69,6 @@ export default class SkySC {
             });
         });
         // I need to map the quests to array indices.
-        // The start offset might get pushed backwards.
         this.quests = [];
         Object.entries(this.quest_dict).forEach(([quest, idx]) => {
             this.quests.push({
