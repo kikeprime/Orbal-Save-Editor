@@ -63,8 +63,8 @@ function create_stats(id) {
         <input
             type="number"
             id="level"
-            min=35
-            max=99
+            min=90
+            max=150
             step=1
             value=${c.level.value}
         >
