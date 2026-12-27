@@ -78,6 +78,7 @@ export default class SkyTC {
         this.battles_lost_sc = new dt.U16(0x20FEA, this.data);
         this.battles_won_sc = new dt.U16(0x20FEC, this.data);
         this.battles_retreated_sc = new dt.U16(0x20FF0, this.data);
+        this.retries_sc = new dt.U16(0x20FF2, this.data);
         
         /* // Not yet known for this game.
         this.fishing_book = []; // There are ?? kinds of fish.

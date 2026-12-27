@@ -30,6 +30,7 @@ function main_dicts(obj) {
         "Ries": 14,
         "Renne": 15,
         "Jill": 0x3A,
+        "Aina": 0x50,
         "Hans": 0x51,
         "None": 255,
     };
