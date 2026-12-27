@@ -28,6 +28,9 @@ function main_dicts(obj) {
         "Mueller": 12,
         "Julia": 13,
         "Ries": 14,
+        "Renne": 15,
+        "Jill": 0x3A,
+        "Hans": 0x51,
         "None": 255,
     };
     obj.element_list = [

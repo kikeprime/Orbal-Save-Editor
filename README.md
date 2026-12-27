@@ -4,6 +4,8 @@ List of supported games:
 - Trails in the Sky FC Evolution
 - Trails in the Sky SC PSP
 - Trails in the Sky SC Evolution
+- Trails in the Sky the 3rd PSP
+- Trails in the Sky the 3rd Evolution
 
 An online save editor for the Trails series also known as Kiseki series in the wider The Legend of Heroes / Eiyuu Densetsu series.
 

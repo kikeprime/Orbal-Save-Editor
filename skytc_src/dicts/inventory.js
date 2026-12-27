@@ -795,6 +795,10 @@ export function inventory_dicts(obj) {
             "Empty",
             "Practice Weapon",
         ],
+        "Renne": [
+            "Empty",
+            "Practice Weapon",
+        ],
     };
     obj.weapon_list["Josette Capua"] = obj.weapon_list["Olivier Lenheim"];
     obj.weapon_list["Mueller Vander"] = obj.weapon_list["Agate Crossner"];
