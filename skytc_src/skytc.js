@@ -79,6 +79,10 @@ export default class SkyTC {
         this.battles_won_sc = new dt.U16(0x20FEC, this.data);
         this.battles_retreated_sc = new dt.U16(0x20FF0, this.data);
         this.retries_sc = new dt.U16(0x20FF2, this.data);
+        this.inventory_backup = dt.Array(dt.U32, 1024, 0x20FF4, this.data);
+        
+        this.mira_backup = new dt.U32(0x22E54, this.data);
+        this.sepith_backup = dt.Array(dt.U32, 7, 0x22E60, this.data);
         
         /* // Not yet known for this game.
         this.fishing_book = []; // There are ?? kinds of fish.

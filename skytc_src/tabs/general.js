@@ -86,6 +86,18 @@ export function create_general() {
             value=${skytc.mira.value}
         >
     </div>`;
+    const mira_backup = `
+    <div>
+        <h3>Backup Mira:</h3>
+        <input
+            type="number"
+            id="mira_backup"
+            min=0
+            max=999999
+            step=1
+            value=${skytc.mira_backup.value}
+        >
+    </div>`;
     const medals = true ? "" : `
     <div>
         <h3>Casino Medals:</h3>
@@ -103,7 +115,10 @@ export function create_general() {
         ${playtime}
         ${difficulty}
         ${party}
+    <div style="display: flex; align-items: center; gap: 20px">
         ${mira}
+        ${mira_backup}
+    <div>
         ${medals}
     </div>`;
     general_callbacks();
@@ -188,6 +203,12 @@ function general_callbacks() {
         if (mira.validity.valid)
             skytc.mira.value = mira.value;
         mira.value = skytc.mira.value;
+    });
+    const mira_backup = document.getElementById("mira_backup");
+    mira_backup.addEventListener("change", () => {
+        if (mira_backup.validity.valid)
+            skytc.mira_backup.value = mira_backup.value;
+        mira_backup.value = skytc.mira_backup.value;
     });
     /*
     const medals = document.getElementById("medals");

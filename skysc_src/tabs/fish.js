@@ -49,6 +49,17 @@ function create_fish(id) {
             >
         </label>`)
         .join("");
+    const baits = Object.entries(skysc.bait_dict)
+        .map(([label, value]) => `
+        <label style="display: flex; align-items: center; gap: 10px">
+            ${label}:
+            <input
+                type="checkbox"
+                value=${value}
+                ${fish.baits[Math.floor(value / 16)] & (1 << value % 16) ? "checked" : ""}
+            >
+        </label>`)
+        .join("");
     skyscfishdiv.innerHTML = `
     <div>
         ${record_size}
@@ -59,6 +70,10 @@ function create_fish(id) {
         <h3>Caught At:</h3>
         <div id="fishing_counts">
             ${counts}
+        </div>
+        <h3>Baits Used:</h3>
+        <div id="baits">
+            ${baits}
         </div>
     </div>`;
     fishing_book_callbacks(id);
@@ -72,17 +87,26 @@ function fishing_book_callbacks(id) {
             fish.record_size.value = record_size.value;
         record_size.value = fish.record_size.value;
     });
-    const fishing_spots = document.getElementById("fishing_spots")
+    const fishing_spots = document.getElementById("fishing_spots");
     fishing_spots.querySelectorAll("select").forEach(select => {
         select.value = fish.spots[select.name];
         select.addEventListener("change", () => {
             fish.spots[select.name] = select.value;
         });
     });
-    const fishing_counts = document.getElementById("fishing_counts")
+    const fishing_counts = document.getElementById("fishing_counts");
     fishing_counts.addEventListener("change", (e) => {
         if (e.target.validity.valid)
             fish.counts[e.target.name] = e.target.value;
         e.target.value = fish.counts[e.target.name];
+    });
+    const baits = document.getElementById("baits");
+    baits.addEventListener("change", (e) => {
+        const idx = Math.floor(e.target.value / 16);
+        const bit = e.target.value % 16;
+        if (e.target.checked)
+            fish.baits[idx] |= (1 << bit);
+        else
+            fish.baits[idx] &= ~(1 << bit);
     });
 }

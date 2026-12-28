@@ -160,6 +160,7 @@ Unlike my Kingdom Hearts Save Editor project here I started to discover every si
     - Fish size records
     - Spots the fish was caught recently. Ingame only 5 out of 16 slots are displayed.
     - Fish caught counters for each spot.
+    - Baits Used
 - Evolution Message Log:
     - 2048 entries but ingame only 2000 of them are displayed.
     - Name of the speaker
@@ -174,7 +175,7 @@ Unlike my Kingdom Hearts Save Editor project here I started to discover every si
     - Playtime: Hours, minutes, seconds
     - Difficulty
     - Party: 16 slots
-    - Mira
+    - Mira & Backup Mira
 - Characters:
     - Stats:
         - Level & EXP
@@ -199,8 +200,8 @@ Unlike my Kingdom Hearts Save Editor project here I started to discover every si
         - Crafts: Craft, Unlock State, Price
         - S-Crafts
 - Inventory:
-    - Inventory Slots: Again Sky SC dicts.
-    - Sepith
+    - Inventory Slots & Backup Inventory Slots: Again Sky SC dicts.
+    - Sepith & Backup Sepith
 - Combat Notebook:
     - Battles Fought
     - Battles Won
