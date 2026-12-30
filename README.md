@@ -169,8 +169,6 @@ Unlike my Kingdom Hearts Save Editor project here I started to discover every si
 ## Sky the 3rd PSP & Evo features
 - Support for both vanilla PSP and Evolution save files.
 - Evolution to PSP Downgrade: Assume the same as for Sky FC & SC Evo. Yes, I tested and it works with this game too.
-- Please understand that mostly only the offsets are known while the ID to name mappings aren't so even though the GUI exists, it can be useless due to this.
-- For the code I reused lots of Sky SC code so there can be commented out not Sky the 3rd accurate stuff. So the Sky the 3rd PSP/Evo support is very experimental.
 - General:
     - Playtime: Hours, minutes, seconds
     - Difficulty
@@ -187,7 +185,7 @@ Unlike my Kingdom Hearts Save Editor project here I started to discover every si
         - SPD & MOV
         - DEX & AGL
         - RNG
-    - Equipment: Aside from Practice Weapon practically nothing is mapped. Currently uses the Sky SC dicts. The GUI code would be the exact same.
+    - Equipment:
         - Weapon
         - Armor
         - Boots
@@ -195,12 +193,12 @@ Unlike my Kingdom Hearts Save Editor project here I started to discover every si
     - Orbment:
         - Equipped Quartzes
         - Slot Level
-        - Arts (currently uses the Sky SC dicts but unlike items these are much more compatible)
-    - Crafts: Again Sky SC dicts.
+        - Arts
+    - Crafts: Currently reuses the Sky SC dicts.
         - Crafts: Craft, Unlock State, Price
         - S-Crafts
 - Inventory:
-    - Inventory Slots & Backup Inventory Slots: Again Sky SC dicts.
+    - Inventory Slots & Backup Inventory Slots
     - Sepith & Backup Sepith
 - Combat Notebook:
     - Battles Fought
@@ -256,7 +254,7 @@ For now, `skyfc_src/skyfc.js`, `skysc_src/skysc.js` and `skytc_src/skytc.js` dou
 # Known issues
 - It's heavily work in progress so expect issues.
 - There are placeholder tabs that won't show anything. This isn't a bug, they just aren't implemented yet.
-- I should have already said this but the item IDs aren't fully mapped for any of the 3 games so there most likely be valueless dropdowns. If you don't want to lose your stuff don't edit those. This affects anything that the inventory can hold and arts. The arts lists get fixed by changing the character's quartzes ingame so don't worry about changing them. Anything else affected can get lost forever.
+- I should have already said this but the item IDs aren't fully mapped for any of the games so there most likely be valueless dropdowns. If you don't want to lose your stuff don't edit those. This affects anything that the inventory can hold and arts. The arts lists get fixed by changing the character's quartzes ingame so don't worry about changing them. Anything else affected can get lost forever.
 
 # Special thanks
 - unknowndatax: Ys VIII Save Editor for the Yamaneko Engine checksum algorithm
@@ -268,3 +266,4 @@ For now, `skyfc_src/skyfc.js`, `skysc_src/skysc.js` and `skytc_src/skytc.js` dou
 - The OpenKH community for various helps including modding the KH games
 - The RetroAchievements community for the Code Notes and the fun sets and not just the KH ones
 - The [Kiseki Wiki](https://kiseki.fandom.com) for both being helpful with my runs and so I don't have type the quest progress flag labels myself.
+- Stormwave for the [PC Sky Trilogy save editor](https://github.com/Stormwave/SaveEditor) which has the PC Sky the 3rd item IDs which fortunately provided a very good baseline for PSP/Evo.

@@ -380,7 +380,6 @@ export function inventory_dicts(obj) {
         "Lighthouse Manual": 0x0231,
     };
     obj.quartz_dict = {
-        // Quartzes
         "HP 1": 0x0258,
         "HP 2": 0x0259,
         "HP 3": 0x025A,
@@ -676,6 +675,7 @@ export function inventory_dicts(obj) {
         "Diamond Dust": 0x0017,
         "Icicle Edge": 0x0019,
         "Ice Hammer": 0x001A,
+        "Around Noah": 0x001B,
         "Fire Bolt": 0x001E,
         "Flare Arrow": 0x001F,
         "Napalm Breath": 0x0020,
