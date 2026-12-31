@@ -44,6 +44,9 @@ export default class SkyTC {
         this.julia = new h.SkyTCCharacter("Julia Schwarz", 0xF0+13*0x3C, this.data);
         this.ries = new h.SkyTCCharacter("Ries Argent", 0xF0+14*0x3C, this.data);
         this.renne = new h.SkyTCCharacter("Renne", 0xF0+15*0x3C, this.data);
+        this.deen = new h.SkyTCCharacter("Deen", 0xF0+16*0x3C, this.data);
+        this.rais = new h.SkyTCCharacter("Rais", 0xF0+17*0x3C, this.data);
+        this.rocco = new h.SkyTCCharacter("Rocco", 0xF0+18*0x3C, this.data);
         this.characters = [
             this.estelle, this.joshua,
             this.scherazard, this.olivier,
@@ -53,6 +56,7 @@ export default class SkyTC {
             this.josette, this.richard,
             this.mueller, this.julia,
             this.ries, this.renne,
+            this.deen, this.rais, this.rocco,
         ];
         // Like with Sky FC & SC there is 1024 slots of space.
         this.inventory = dt.Array(dt.U32, 1024, 0x3B70, this.data);

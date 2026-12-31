@@ -53,7 +53,7 @@ export function create_general() {
             type="number"
             id="mira"
             min=0
-            max=999999
+            max=99999999
             step=1
             value=${skyfc.mira.value}
         >
@@ -77,7 +77,7 @@ function create_playtime() {
             type="number"
             id="hours"
             min=0
-            max=400
+            max=299
             step=1
             value=${playtime[0]}
         >

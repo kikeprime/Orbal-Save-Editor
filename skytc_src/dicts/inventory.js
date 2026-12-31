@@ -1,5 +1,4 @@
 export function inventory_dicts(obj) {
-    // Imported from Sky SC currently.
     obj.weapon_dict = {
         // All
         "Practice Weapon": 0x03E8,
@@ -181,7 +180,7 @@ export function inventory_dicts(obj) {
         "Crimson Scythe": 0x05DD,
         "Stella Machina": 0x05DF,
         "Nemesis Ripper": 0x05E0,
-        // Special
+        // Ravens
         "Stun Rod": 0x0605,
     };
     obj.equipment_dict_sc = {
@@ -479,7 +478,7 @@ export function inventory_dicts(obj) {
     obj.book_dict = {
         // Books
         "Junior Bracer Notebook": 0x0208,
-        "Bracer Notebook": 0x020A,
+        "Gralsritter Notebook": 0x020A,
         "Recipe Book": 0x020D,
         "Fishing Book": 0x020E,
         "Monster Guide": 0x020F,
@@ -658,7 +657,7 @@ export function inventory_dicts(obj) {
         "Fr. Divine's Letter": 0x0329,
         "Servais Leaf": 0x032A,
         "The Mayor's Letter": 0x032D,
-        "Abandoned Mine Key": 0x032E,
+        "Map of Le Locle": 0x032E,
         "Gate Pass": 0x032F,
         "Recommendation (Rolent)": 0x0330,
         "Hundred Days War": 0x0331,
@@ -705,7 +704,7 @@ export function inventory_dicts(obj) {
         "Liberl Kingdom Map": 0x035F,
         "Attn. Factory Chief": 0x0360,
         "Detector Jammer": 0x0362,
-        "Map of Le Locle": 0x0363,
+        "Map of Le Locle SC": 0x0363,
         "Orbal Calculator": 0x0364,
         "Zemuria Moss": 0x0365,
         "Arve Soverign Remedy": 0x0366,
@@ -1159,6 +1158,21 @@ export function inventory_dicts(obj) {
             "Crimson Scythe",
             "Stella Machina",
             "Nemesis Ripper",
+        ],
+        "Deen": [
+            "Empty",
+            "Practice Weapon",
+            "Stun Rod",
+        ],
+        "Rais": [
+            "Empty",
+            "Practice Weapon",
+            "Stun Rod",
+        ],
+        "Rocco": [
+            "Empty",
+            "Practice Weapon",
+            "Stun Rod",
         ],
     };
     obj.weapon_list["Josette Capua"] = obj.weapon_list["Olivier Lenheim"];
